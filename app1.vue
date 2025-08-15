@@ -123,6 +123,7 @@ const { data: cart } = useNuxtData('cart')
 const headers = useRequestHeaders(['cookie'])
 
 // 18. useRequestFetch - fetch با context درخواست فعلی
+// مثلا کوکی ها و هدرها را حفظ میکند و انهارا ارسال میکند
 const fetch = useRequestFetch()
 const checkout = async () => {
   await fetch('/api/checkout', { method: 'POST', body: cart.value })
@@ -132,7 +133,8 @@ const checkout = async () => {
 useResponseHeader('Cache-Control', 'no-store')
 
 // 20. useError - مدیریت خطاهای جهانی
-const error = useError()
+const error = useError();
+
 if (cart.value.length === 0) {
   throw createError({
     statusCode: 400,

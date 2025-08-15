@@ -82,7 +82,7 @@ npx nuxt dev --tunnel
 
 <!-- ====================== -->
 use default value in props
-destructur values in v-for
+destruct values in v-for
 
 <!-- ====================== -->
 use these :

@@ -38,9 +38,9 @@ setTimeout(finish, 1000)
       <template #error="{ error }">
         <CustomError :error="error" />
       </template>
-    </NuxtErrorBoundary>
-    <NuxtRouteAnnouncer />
-  </NuxtLayout>
+</NuxtErrorBoundary>
+<NuxtRouteAnnouncer />
+</NuxtLayout>
 </template>
 
 
@@ -129,6 +129,12 @@ const { data: cachedPosts } = useNuxtData('latest-posts')
 const invalidateCache = async () => {
   await clear() // پاک کردن کش featured
   await clearLatest() // پاک کردن کش latest
+
+  // هر دو یکسان هستند  و فقط برای یک instance هست
+  await refresh();
+  await execute();
+
+  // global (all instance can refetch with key)
   await refreshNuxtData(['latest-posts', 'featured-posts']) // بارگیری مجدد
 }
 
@@ -505,7 +511,7 @@ const isHome = computed(() => route.path === '/')
         </div>
       </div>
     </nav>
-    
+
     <main class="container mx-auto p-4">
       <slot />
     </main>

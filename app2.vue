@@ -1,4 +1,3 @@
-
 <!-- =========== app 2 =========== -->
 1. فایل app.vue (تنظیمات اصلی)
 <script setup>
@@ -128,6 +127,7 @@ const router = useRouter()
 const goToTask = (id) => router.push(`/task/${id}`)
 
 // 13. useRuntimeConfig - دسترسی به متغیرهای محیطی
+// access to env
 const config = useRuntimeConfig()
 console.log(config.public.apiBase)
 
@@ -209,6 +209,15 @@ if (route.query.preview) {
 // 24. useRouteAnnouncer - اعلام تغییر مسیر
 useRouteAnnouncer({
   message: `جزئیات وظیفه ${id}`
+});
+
+// nuxt.config.ts
+export default defineNuxtConfig({
+  routeAnnouncer: {
+    // تنظیمات پیشفرض
+    skipTo: 'Skip to content',
+    routeChange: 'Route changed to'
+  }
 })
 
 // 25. useHeadSafe - مدیریت ایمن head
@@ -275,4 +284,4 @@ const addTask = async () => {
     <input v-model="newTask" placeholder="وظیفه جدید">
     <button type="submit">افزودن</button>
   </form>
-</template> 
+</template>
