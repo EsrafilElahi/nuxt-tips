@@ -190,3 +190,49 @@ const loadProducts = async () => {
   }, { deep: true })
 }
 
+<!-- ====================== -->
+onBeforeRouteLeave
+کاربرد اصلی: اجرای کد قبل از ترک مسیر فعلی (route change)
+ویژگی‌ها:
+
+مخصوص تغییر مسیرها (navigation) است
+
+به روتر (router) وابسته است
+
+می‌تواند تغییر مسیر را متوقف کند
+
+مناسب برای اعتبارسنجی فرم‌ها یا ذخیره وضعیت
+
+onBeforeRouteLeave((to, from, next) => {
+  if (formIsDirty.value) {
+    const confirm = window.confirm('تغییرات ذخیره نشده! مطمئنید؟')
+    if (!confirm) return next(false) // لغو تغییر مسیر
+  }
+  next() // اجازه تغییر مسیر
+})
+
+
+onUnmounted
+کاربرد اصلی: اجرای کد هنگام حذف کامپوننت از DOM
+
+
+ویژگی‌ها:
+
+چرخه حیات عمومی کامپوننت‌ها
+
+مستقل از روتر
+
+برای پاکسازی منابع (interval, event listeners)
+
+هنگام بسته شدن تب/بروزر هم اجرا می‌شود
+
+// پاکسازی منابع
+onMounted(() => {
+  timer.value = setInterval(() => {
+    updateData()
+  }, 5000)
+})
+
+onUnmounted(() => {
+  clearInterval(timer.value)
+})
