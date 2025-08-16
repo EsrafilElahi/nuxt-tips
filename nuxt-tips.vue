@@ -8,50 +8,50 @@ useAsyncData {lazy:true} ---> not block navigation but handle pending ui inside 
 useLazyAsyncData === useAsyncData {lazy:true}
 
 <!-- ====================== -->
- <!-- watch : specific reactive state changes -->
+<!-- watch : specific reactive state changes -->
 const route = useRoute()
 const userId = computed(() => `user-${route.params.id}`)
 
 // When the route changes and userId updates, the data will be automatically refetched
 const { data: user } = useAsyncData(
-  userId,
-  () => fetchUserById(route.params.id)
-  )
-  
+userId,
+() => fetchUserById(route.params.id)
+)
+
 <!-- ====================== -->
 <!-- watch : specific reactive state changes -->
-  const email = ref(1)
-  const name = ref('name')
-  const family = ref('family')
+const email = ref(1)
+const name = ref('name')
+const family = ref('family')
 
-  const { data: posts } = await useAsyncData(
-    'posts',
-    () => $fetch('https://fakeApi.com/posts', {
-      params: {
-        email: email.value
-      }
-  }), {
-    watch: [email] // just email
-  }
-  )
-  
+const { data: posts } = await useAsyncData(
+'posts',
+() => $fetch('https://fakeApi.com/posts', {
+params: {
+email: email.value
+}
+}), {
+watch: [email] // just email
+}
+)
+
 <!-- ====================== -->
 const { data, status, error, refresh } = await useFetch('/api/modules', {
-  query: {
-    param1: 'value1',
-    param2: 'value2'
-  }
+query: {
+param1: 'value1',
+param2: 'value2'
+}
 });
 
 <!-- ====================== -->
 const { data } = await useFetch('/api/products', {
-  transform: (products) => {
-    // Example: Transform product prices to be in a specific currency format
-    return products.map(product => ({
-      ...product,
-      price: `$${product.price.toFixed(2)}`
-    }));
-  }
+transform: (products) => {
+// Example: Transform product prices to be in a specific currency format
+return products.map(product => ({
+...product,
+price: `$${product.price.toFixed(2)}`
+}));
+}
 });
 
 
@@ -106,11 +106,11 @@ const { data: posts } = useNuxtData('posts')
 const route = useRoute()
 
 const { data } = useLazyFetch(`/api/posts/${route.params.id}`, {
-  key: `post-${route.params.id}`,
-  default() {
-    // Find the individual post from the cache and set it as the default value.
-    return posts.value.find(post => post.id === route.params.id)
-  }
+key: `post-${route.params.id}`,
+default() {
+// Find the individual post from the cache and set it as the default value.
+return posts.value.find(post => post.id === route.params.id)
+}
 })
 
 // optimistic updates
@@ -122,29 +122,29 @@ const { data: todos } = useNuxtData('todos')
 
 // interceptors:
 async function addTodo () {
-  return $fetch('/api/addTodo', {
-    method: 'post',
-    body: {
-      todo: newTodo.value
-    },
-    onRequest () {
-      options.headers.set('Authorization', 'token')
+return $fetch('/api/addTodo', {
+method: 'post',
+body: {
+todo: newTodo.value
+},
+onRequest () {
+options.headers.set('Authorization', 'token')
 
-      // Store the previously cached value to restore if fetch fails.
-      previousTodos = todos.value
+// Store the previously cached value to restore if fetch fails.
+previousTodos = todos.value
 
-      // Optimistically update the todos.
-      todos.value = [...todos.value, newTodo.value]
-    },
-    onResponseError () {
-      // Rollback the data if the request failed.
-      todos.value = previousTodos
-    },
-    async onResponse () {
-      // Invalidate todos in the background if the request succeeded.
-      await refreshNuxtData('todos')
-    }
-  })
+// Optimistically update the todos.
+todos.value = [...todos.value, newTodo.value]
+},
+onResponseError () {
+// Rollback the data if the request failed.
+todos.value = previousTodos
+},
+async onResponse () {
+// Invalidate todos in the background if the request succeeded.
+await refreshNuxtData('todos')
+}
+})
 }
 
 <!-- ====================== -->
@@ -153,19 +153,19 @@ const articles = await useFetch('/api/article')
 
 /* This call will only be performed on the client */
 const { status, data: comments } = useFetch('/api/comments', {
-  lazy: true,
-  server: false
+lazy: true,
+server: false
 })
 
 const { data: mountains } = await useFetch('/api/mountains', {
-  transform: (mountains) => {
-    return mountains.map(mountain => ({ title: mountain.title, description: mountain.description }))
-  }
+transform: (mountains) => {
+return mountains.map(mountain => ({ title: mountain.title, description: mountain.description }))
+}
 })
 
 // استفاده با immediate: false
 const { data, execute } = useFetch('/api/products', {
-  immediate: false // درخواست بلافاصله اجرا نمی‌شود
+immediate: false // درخواست بلافاصله اجرا نمی‌شود
 })
 
 // اجرای دستی درخواست با کلیک دکمه
@@ -173,21 +173,21 @@ const { data, execute } = useFetch('/api/products', {
 
 // استفاده با useAsyncData
 const { data, execute } = useAsyncData('products', () => $fetch('/api/products'), {
-  immediate: false
+immediate: false
 })
 
 const { data, execute } = useFetch('/api/products', {
-  immediate: false, // اجرای خودکار غیرفعال
-  deep: false // بهینه‌سازی برای داده‌های بزرگ
+immediate: false, // اجرای خودکار غیرفعال
+deep: false // بهینه‌سازی برای داده‌های بزرگ
 })
 
 // اجرای دستی با تنظیمات سفارشی
 const loadProducts = async () => {
-  await execute()
-  // پس از بارگیری، تغییرات دستی را track کنید
-  watch(data, (newVal) => {
-    console.log('داده تغییر کرد', newVal)
-  }, { deep: true })
+await execute()
+// پس از بارگیری، تغییرات دستی را track کنید
+watch(data, (newVal) => {
+console.log('داده تغییر کرد', newVal)
+}, { deep: true })
 }
 
 <!-- ====================== -->
@@ -204,11 +204,11 @@ onBeforeRouteLeave
 مناسب برای اعتبارسنجی فرم‌ها یا ذخیره وضعیت
 
 onBeforeRouteLeave((to, from, next) => {
-  if (formIsDirty.value) {
-    const confirm = window.confirm('تغییرات ذخیره نشده! مطمئنید؟')
-    if (!confirm) return next(false) // لغو تغییر مسیر
-  }
-  next() // اجازه تغییر مسیر
+if (formIsDirty.value) {
+const confirm = window.confirm('تغییرات ذخیره نشده! مطمئنید؟')
+if (!confirm) return next(false) // لغو تغییر مسیر
+}
+next() // اجازه تغییر مسیر
 })
 
 
@@ -228,11 +228,11 @@ onUnmounted
 
 // پاکسازی منابع
 onMounted(() => {
-  timer.value = setInterval(() => {
-    updateData()
-  }, 5000)
+timer.value = setInterval(() => {
+updateData()
+}, 5000)
 })
 
 onUnmounted(() => {
-  clearInterval(timer.value)
+clearInterval(timer.value)
 })
